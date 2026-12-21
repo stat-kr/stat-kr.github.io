@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>STAT.KR 통계 홈페이지</title>
-<meta name="claude:search" content="STAT.KR 통계 홈페이지 시안. 국가 통계를 돈·소득, 소비·물가, 부동산, 생활·시간 카테고리로 나눠 회차별 해설 글과 막대 그래프로 보여주고, 연봉 상위 % 계산기와 외식 물가 계산기를 제공합니다. 어두운 남색 바탕에 초록 포인트를 쓴 데이터 뉴스 사이트 형태입니다.">
-<meta name="description" content="공공 통계로 확인하는 한국인의 진짜 숫자. 월급, 연봉, 순자산, 물가, 집값, 수면, 출퇴근 통계 해설과 계산기.">
+<meta name="claude:search" content="STAT.KR 통계 홈페이지 시안. 국가 통계를 돈·소득, 소비·물가, 부동산, 생활·시간, 인구·가족 카테고리로 나눠 회차별 해설 글과 막대 그래프로 보여주고, 연봉 상위 % 계산기와 외식 물가 계산기를 제공합니다. 어두운 남색 바탕에 초록 포인트를 쓴 데이터 뉴스 사이트 형태입니다.">
+<meta name="description" content="공공 통계로 확인하는 한국인의 진짜 숫자. 월급, 연봉, 순자산, 물가, 집값, 수면, 출퇴근, 출생, 이혼 통계 해설과 계산기.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f2f4f7,#161b24);--ink:light-dark(#0d1117,#eef1f5);--mute:light-dark(#5b6472,#98a2b3);--line:light-dark(#e3e7ee,#262d39);--g:light-dark(#0a9f63,#22d38a);--y:#ffd400;--r:#ff5a5f;--night:#0d1117}
@@ -120,10 +120,25 @@ const CATS=[
  {id:'money',name:'돈·소득',desc:'월급, 연봉, 자산. 평균과 중간값의 차이를 봅니다.'},
  {id:'spending',name:'소비·물가',desc:'우리 집 지출과 외식 메뉴 물가를 따라갑니다.'},
  {id:'housing',name:'부동산',desc:'내 집 마련에 걸리는 시간과 자가 비율.'},
- {id:'life',name:'생활·시간',desc:'잠, 출퇴근처럼 하루를 쓰는 방식.'}
+ {id:'life',name:'생활·시간',desc:'잠, 출퇴근처럼 하루를 쓰는 방식.'},
+ {id:'family',name:'인구·가족',desc:'출생, 결혼, 이혼. 한국 가족의 숫자가 어떻게 바뀌는지 봅니다.'}
 ];
 const R=(l,v,t,c)=>({l,v,t,c});
 const EPS=[
+ {n:10,cat:'family',title:'이혼 제일 많은 건 결혼 30년 차? 황혼 이혼의 반전',num:'36.6%',red:1,sum:'결혼 20년 넘은 부부의 이혼 비중',
+  lead:'이혼 3건 중 1건은 결혼 20년이 넘은 부부입니다. 30년 전엔 결혼 4년 이내 신혼 이혼이 가장 많았어요.',
+  big:[['36.6%','결혼 20년 이상 이혼 비중 (2025)','r'],['2.2배','황혼 이혼 ÷ 신혼 이혼'],['-57%','신혼 이혼 감소 (2005→2025)','g'],['8만 8천 건','2025년 전체 이혼']],
+  charts:[{t:'결혼 기간별 이혼 건수 (2025년)',max:32297,rows:[R('20년 이상',32297,'3.2만','hot'),R('30년 이상',15628,'1.6만'),R('0~4년',14392,'1.4만')]},
+   {t:'신혼 이혼과 황혼 이혼의 변화 (건)',max:33144,rows:[R('1995 신혼',22272,'2.2만'),R('1995 황혼',5571,'0.6만'),R('2005 신혼',33144,'3.3만'),R('2015 황혼',32626,'3.3만'),R('2025 신혼',14392,'1.4만','good'),R('2025 황혼',32297,'3.2만','hot')]}],
+  body:['1995년엔 결혼 4년 이내 신혼 이혼이 32.6%로 가장 많았고, 결혼 20년 이상 황혼 이혼은 8.2%였습니다. 2012년 처음 역전됐고, 2025년엔 황혼 이혼 3만 2천 건, 신혼 이혼 1만 4천 건으로 2.2배가 됐어요.','2025년엔 결혼 30년 이상 부부의 이혼(1만 5,628건)만으로도 신혼 이혼(1만 4,392건)을 처음 넘어섰습니다.','하지만 황혼 이혼은 2015년 3만 2,626건에서 2025년 3만 2,297건으로 거의 그대로예요. 크게 줄어든 건 신혼 이혼(2005년 3만 3천 건에서 1만 4천 건)이고, 전체 이혼도 2003년 정점 16만 6천 건에서 8만 8천 건으로 47% 줄었습니다.'],
+  src:'통계청 이혼통계, 혼인지속기간별 이혼 (전국, 1995~2025) KOSIS DT_1B85006 · 이혼건수 DT_1B8000F'},
+ {n:9,cat:'family',title:'올해 아기 14% 늘었다? 반등의 함정',num:'+14.3%',sum:'올해 1~9월 출생아, 작년 같은 기간 대비',
+  lead:'올해 1~9월 출생아는 21만 9천 명. 작년 같은 기간보다 14% 늘었고, 9개월 내내 매달 작년보다 많았습니다.',
+  big:[['+14.3%','1~9월 출생아 증가','g'],['0.90명','합계출산율 (2026년 3분기)'],['58%','2015년 대비 2025년 출생아 수준','r'],['-4만 9천 명','1~9월 자연감소','r']],
+  charts:[{t:'1~9월 출생아 (명)',max:218897,rows:[R('2024',178552,'17.9만'),R('2025',191593,'19.2만'),R('2026',218897,'21.9만','good')]},
+   {t:'한 해 출생아 (명)',max:438420,rows:[R('2015',438420,'43.8만'),R('2025',254341,'25.4만','hot')]}],
+  body:['2023년 연간 0.72명까지 떨어졌던 합계출산율은 올해 3분기 0.90명까지 올라왔습니다.','하지만 10년 전인 2015년엔 한 해 43만 8천 명이 태어났어요. 2025년은 25만 4천 명으로, 그때의 58%입니다.','올해 1~9월에도 사망자(26만 7,868명)가 출생아(21만 8,897명)보다 4만 8,971명 많았어요. 인구 유지에 필요한 합계출산율 약 2.1명과 비교하면 지금은 그 43% 수준입니다.'],
+  src:'통계청 인구동향조사, KOSIS DT_1B8000G (2026년은 1~9월 잠정치, 2025년 이전 확정). 인구 대체 수준 2.1명은 일반적 기준.'},
  {n:8,cat:'spending',title:'매달 112만 원, 외식비 2배가 빠져나간다',num:'112만 원',red:1,sum:'순위표 밖에서 빠져나가는 돈, 비소비지출',
   lead:'올해 1~3분기 가구당 한 달 평균 소비지출은 302만 원입니다. 그런데 순위표 밖에서 매달 112만 원이 먼저 빠져나갑니다.',
   big:[['112만 원','월평균 비소비지출','r'],['302만 원','월평균 소비지출'],['+11.0%','비소비지출 1년 증가 (3분기)','r'],['-1.7%','처분가능소득 1년 변화 (3분기)']],
@@ -193,7 +208,7 @@ const toolCards=`<div class="grid"><a class="card" href="#tool-salary"><small>�
 function home(){
  const f=EPS[0];
  return `<section class="band hero"><div class="wrap"><div><span class="tag">최신 · ${f.n}화</span><h1>${f.title}</h1><p>${f.lead}</p><a class="btn" href="#ep${f.n}">자세히 보기</a><div class="cats">${CATS.map(c=>`<a href="#${c.id}">${c.name}<span>${EPS.filter(e=>e.cat===c.id).length}</span></a>`).join('')}</div></div>
- <div class="panel"><h3>${f.charts[0].t}</h3>${bars(f.charts[0])}<div class="note">출처: 통계청 가계동향조사 (KOSIS)</div></div></div></section>
+ <div class="panel"><h3>${f.charts[0].t}</h3>${bars(f.charts[0])}<div class="note">출처: ${f.src.split(',')[0]}</div></div></div></section>
  ${CATS.map((c,i)=>`<section class="band${i%2?' alt':''}"><div class="wrap"><div class="sec-head"><div><h2>${c.name}</h2><p>${c.desc}</p></div><a href="#${c.id}">전체 보기</a></div><div class="grid">${EPS.filter(e=>e.cat===c.id).map(card).join('')}</div></div></section>`).join('')}
  <section class="band tools" id="tools-sec"><div class="wrap"><div class="sec-head"><div><h2>계산기</h2><p>통계 숫자에 내 숫자를 넣어 보세요.</p></div></div>${toolCards}</div></section>`;
 }
