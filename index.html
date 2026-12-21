@@ -6,6 +6,8 @@
 <title>STAT.KR 통계 홈페이지</title>
 <meta name="claude:search" content="STAT.KR 통계 홈페이지 시안. 국가 통계를 돈·소득, 소비·물가, 부동산, 생활·시간, 인구·가족 카테고리로 나눠 회차별 해설 글과 막대 그래프로 보여주고, 연봉 상위 % 계산기와 외식 물가 계산기를 제공합니다. 어두운 남색 바탕에 초록 포인트를 쓴 데이터 뉴스 사이트 형태입니다.">
 <meta name="description" content="공공 통계로 확인하는 한국인의 진짜 숫자. 월급, 연봉, 순자산, 물가, 집값, 수면, 출퇴근, 출생, 이혼 통계 해설과 계산기.">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWJKCRN3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f2f4f7,#161b24);--ink:light-dark(#0d1117,#eef1f5);--mute:light-dark(#5b6472,#98a2b3);--line:light-dark(#e3e7ee,#262d39);--g:light-dark(#0a9f63,#22d38a);--y:#ffd400;--r:#ff5a5f;--night:#0d1117}
@@ -275,7 +277,7 @@ function route(){
  if(h==='tool-price'){$('#pm').addEventListener('change',calcPrice);$('#pa').addEventListener('input',calcPrice);main.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{$('#pa').value=b.dataset.a;calcPrice()}));calcPrice()}
  window.scrollTo(0,0);
 }
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();window.gtag&&gtag('event','page_view',{page_location:location.href,page_title:document.title})});
 route();
 }
 </script>
